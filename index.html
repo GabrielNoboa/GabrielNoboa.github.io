@@ -181,7 +181,7 @@ footer .col { padding-block: 22px; border-top: 1px solid var(--line); display: f
   <section id="about">
     <h2>About</h2>
     <div class="prose">
-      <p>I'm a junior at UNC Charlotte studying Mechanical Engineering with an Aerospace concentration, graduating in spring 2028. I'm currently learning CFD, simulation, and analysis through the FSAE EV aerodynamics team and my own projects, building on the propulsion and recovery work I did with the Rocketry Club last year.</p>
+      <p>I'm a junior at UNC Charlotte studying Mechanical Engineering with an Aerospace concentration, graduating in 2028. This spring I'm starting a mechanical engineering co-op at Regal Rexnord on aerospace manufacturing components. I'm also learning CFD, simulation, and analysis through the FSAE EV aerodynamics team and my own projects, building on the propulsion and recovery work I did with the Rocketry Club last year.</p>
       <p>Before English, Spanish, or Portuguese, my first language was math. My mom homeschooled me in our one-bedroom in Maryland and made it a point to fit as many languages and as much algebra into my head as she could, before I even realized what I was learning. By the time I started kindergarten, I'd made it to the quotient rule.</p>
       <p>Growing up between cultures taught me to be nobody but myself, not what's expected of me because of how I look or where I come from.</p>
       <p>I can't pinpoint where the urge to reach for the stars came from, literally or figuratively. I just knew from a young age that I wanted to be more, and that it had something to do with the sky. That feeling grew into a love for learning. Languages, instruments, chess: anything with a clear path to get better made me want to get better, and faster. It has followed me into nearly everything I do, along with an ambition to set myself apart in all the ways that matter.</p>
@@ -326,6 +326,38 @@ footer .col { padding-block: 22px; border-top: 1px solid var(--line); display: f
           <li>My first loss breakdown said every loss was about 1%. It was wrong. Adding realism one step at a time fixed it.</li>
         </ul>
         <div class="tools mono">Python · NumPy · pytest · validated against Mattingly closed-form solutions</div>
+      </article>
+      <article class="block wide">
+        <div class="show" tabindex="0" aria-roledescription="slideshow">
+          <div class="frame">
+            <img src="lx_s11_drift.jpg" alt="Sensor 11 (HPC exit pressure) rising toward failure for engines 39, 1 and 69 in NASA FD001" data-cap="HPC exit pressure climbs before failure" width="1000" height="600" loading="lazy">
+            <img src="lx_warning_lead.jpg" alt="Scatter plot of early-warning lead time vs. engine lifetime for 100 engines" data-cap="Every engine got at least 16 cycles of warning" width="1000" height="600" loading="lazy" hidden>
+            <img src="lx_dataset_compare.jpg" alt="Bar chart of average warning by dataset: FD001 and FD003 about 51 to 57 cycles, FD002 and FD004 inflated by false alarms" data-cap="FD002 and FD004 look great. They're false alarms." width="1000" height="600" loading="lazy" hidden>
+            <img src="lx_notes.jpg" alt="Annotated pages of The Linux Command Line by William Shotts" data-cap="Learning it pen in hand" width="1800" height="1350" loading="lazy" hidden>
+            <img src="lx_book.jpg" alt="Cover of The Linux Command Line, third edition, by William Shotts" data-cap="The Linux Command Line, 3rd ed., William Shotts" width="1050" height="1400" loading="lazy" hidden>
+          </div>
+          <div class="ctl">
+            <button type="button" class="nav prev" aria-label="Previous image">&larr;</button>
+            <span class="cap mono" aria-live="polite"></span>
+            <span class="count mono"></span>
+            <button type="button" class="nav next" aria-label="Next image">&rarr;</button>
+          </div>
+        </div>
+        <div class="tag mono">Linux &amp; Data <span class="st">· Dec 2026</span></div>
+        <h3>Turbofan Engine Analysis from the Linux Command Line</h3>
+        <p>I learned Linux by working through <em>The Linux Command Line</em> by William Shotts, pen in hand, and using each chapter on real data instead of toy examples. The data: NASA's turbofan engine simulations, 100 engines run until they failed. No Python, no spreadsheets. Just bash, awk, and gnuplot.</p>
+        <ul>
+          <li>Found which of 21 sensors warn of failure. A worn compressor makes the engine run hotter, so turbine exit temperature and compressor pressure climb first. Nine sensors never moved at all.</li>
+          <li>Built an early-warning alarm in awk that caught all 100 failures with an average of 51 cycles of notice and at least 16 on every engine.</li>
+          <li>Ran it on all four NASA datasets with one command. It held up on a second failure type, then turned in great-looking numbers on multi-condition data that were actually false alarms. Good-looking results aren't the same as correct ones.</li>
+          <li>Pushing to GitHub hung with no error. My network blocked SSH on port 22, so I routed it through port 443 with an SSH config file.</li>
+          <li>A system update died halfway because my virtual machine's disk was full. I read the error, grew the disk from 5 to 10 GB, cleared the package cache, and repaired the install.</li>
+        </ul>
+        <p>Next: the Linux Essentials certification.</p>
+        <div class="tools mono">Ubuntu · bash · awk · gnuplot · Git · SSH</div>
+        <div class="links mono">
+          <a href="https://github.com/GabrielNoboa/turbofan-cli" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
       </article>
     </div>
   </section>
