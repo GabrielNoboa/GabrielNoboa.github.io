@@ -260,6 +260,37 @@ footer .col { padding-block: 22px; border-top: 1px solid var(--line); display: f
         </ul>
         <div class="tools mono">Python · SolidWorks · SolidWorks Flow Simulation</div>
       </article>
+      <article class="block wide">
+        <div class="show" tabindex="0" aria-roledescription="slideshow">
+          <div class="frame">
+            <img src="rt_turn.png" alt="Two filters tracking a plane through a 90 degree turn. The one that expects no turns drifts more than 3 km away" data-cap="Expect no turns, and you lose the plane" width="1950" height="825" loading="lazy">
+            <img src="rt_montecarlo.png" alt="Histogram of error during the turn over 500 simulated flights, radar versus Kalman filter" data-cap="500 flights, 500 kinds of luck" width="1200" height="750" loading="lazy" hidden>
+            <img src="rt_speed.png" alt="Position error dropping below the radar error while the speed estimates settle at the true speeds" data-cap="It works out the speed on its own" width="1800" height="750" loading="lazy" hidden>
+            <img src="rt_gain.png" alt="Kalman error staying low after a bad start while the gain falls from 1 to 0.04" data-cap="Starts by trusting the radar, then trusts itself" width="1200" height="1050" loading="lazy" hidden>
+          </div>
+          <div class="ctl">
+            <button type="button" class="nav prev" aria-label="Previous image">&larr;</button>
+            <span class="cap mono" aria-live="polite"></span>
+            <span class="count mono"></span>
+            <button type="button" class="nav next" aria-label="Next image">&rarr;</button>
+          </div>
+        </div>
+        <div class="tag mono">GNC &amp; Software <span class="st">· Dec 2026</span></div>
+        <h3>Radar Tracker</h3>
+        <p>Radar is noisy, so how do you know where the plane really is? I built the tracking filters in Python to find out, starting with one number and ending with a plane that turns while the radar reads only range and angle. The flights are simulated, and there's no filtering library.</p>
+        <ul>
+          <li>The 2D Kalman filter works out the plane's speed from position alone. It cut the radar error by 60% on average over 500 simulated flights.</li>
+          <li>An extended Kalman filter kept track through a 90&deg; turn. The version I tuned for straight flight was the best one until the plane turned. Then it was off by more than 3 km.</li>
+          <li>I lied to it on purpose. Told that the plane flew 5% slower than it did, the filter claimed about 10 m of error while it was off by 233 m. Being confidently wrong is worse than being unsure.</li>
+          <li>My favorite result turned out to be luck. One run gave 22.7 m of error, the average over 500 was 28.2 m, so I report the average.</li>
+          <li>The turn is still the weak spot. About 1 time in 7, the raw radar beats my filter there.</li>
+        </ul>
+        <p>Next: several planes at once, false alarms, and missed readings.</p>
+        <div class="tools mono">Python · NumPy · Matplotlib · Linux · Git</div>
+        <div class="links mono">
+          <a href="https://github.com/GabrielNoboa/radartracker" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
+      </article>
       <article class="block">
         <div class="show" tabindex="0" aria-roledescription="slideshow">
           <div class="frame">
