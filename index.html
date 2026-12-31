@@ -34,7 +34,7 @@ figure{margin:0;min-width:0}.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{gr
 figure a{display:flex;align-items:center;justify-content:center;border:1px solid var(--box);background:#fff;overflow:hidden;height:290px}
 .s2 a{height:215px}.s4 a{height:290px}.s4+.s2 a{height:290px}
 figure img{display:block;width:100%;height:100%;object-fit:contain}
-.figs .auto a,.figs .auto img{height:auto}.cov img{object-fit:cover}.inv img{filter:invert(1) hue-rotate(180deg)}.tall{grid-row:span 2;display:flex;flex-direction:column}.figs .tall a{height:auto;flex:1;background:#eef0f2}.figs .tall img{height:auto}
+.figs .auto a,.figs .auto img{height:auto}.cov img{object-fit:cover}.inv img{filter:invert(1) hue-rotate(180deg)}.tall{grid-row:span 2;display:flex;flex-direction:column}.figs .tall a{height:auto;flex:1;background:#eef0f2}.figs .tall img{height:auto}.figs .tall.cov a{position:relative}.figs .tall.cov img{position:absolute;inset:0;width:100%;height:100%}
 figcaption{font-style:italic;font-size:15px;color:var(--soft);margin-top:5px}
 .txt{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
 h4{margin:0 0 3px;font-size:1.18rem;font-weight:700}
@@ -51,7 +51,7 @@ h4{margin:0 0 3px;font-size:1.18rem;font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0 30px;color:var(--soft);font-size:15px}
 @media (max-width:860px){.about{grid-template-columns:1fr}.about figure{max-width:330px}.books{grid-template-columns:1fr}}
 @media (max-width:680px){.top{padding-block:30px 22px}.figs{grid-template-columns:1fr;gap:16px}.figs figure{grid-column:1/-1;grid-row:auto}
-.figs figure a,.s2 a,.s4 a,.s4+.s2 a{height:auto}figure img{height:auto}
+.figs figure a,.s2 a,.s4 a,.s4+.s2 a{height:auto}figure img{height:auto}.figs .tall.cov img{position:static;height:auto}
 .txt,.two{grid-template-columns:1fr}.sheet header{padding:12px 16px}.in{padding:16px}.sheet h3{font-size:1.15rem}}
 </style>
 </head>
@@ -126,7 +126,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0 30px;colo
 <header><h3>Motor Fault Classifier</h3><span>Hardware and Machine Learning | Aug to Oct 2026</span></header>
 <div class="in">
 <div class="figs">
-<figure class="s2 cov"><a href="mf_rig.jpg" target="_blank" rel="noopener"><img src="mf_rig.jpg" alt="Motor test rig with MPU6050 accelerometer taped to a DC motor, wired to an L298N driver and a 9V battery" width="1320" height="813" loading="lazy"></a><figcaption>Rig: DC motor, MPU6050, L298N</figcaption></figure>
+<figure class="s2 tall cov"><a href="mf_solder.jpg" target="_blank" rel="noopener"><img src="mf_solder.jpg" alt="Ricky soldering header pins at his workbench" width="670" height="1130" loading="lazy"></a><figcaption>Learning to solder, the hard way</figcaption></figure>
+<figure class="s4 cov"><a href="mf_rig.jpg" target="_blank" rel="noopener"><img src="mf_rig.jpg" alt="Motor test rig with MPU6050 accelerometer taped to a DC motor, wired to an L298N driver and a 9V battery" width="1320" height="813" loading="lazy"></a><figcaption>Rig: DC motor, MPU6050, L298N</figcaption></figure>
 <figure class="s2"><a href="mf_matrix.jpg" target="_blank" rel="noopener"><img src="mf_matrix.jpg" alt="Confusion matrix for the vibration fault classifier: 85 of 87 test windows classified correctly" width="1308" height="1122" loading="lazy"></a><figcaption>Test set, 85 of 87 correct</figcaption></figure>
 <figure class="s2 cov"><a href="mf_fried.jpg" target="_blank" rel="noopener"><img src="mf_fried.jpg" alt="Three accelerometer boards with soldered headers on a workbench" width="1099" height="866" loading="lazy"></a><figcaption>Three fried accelerometers</figcaption></figure>
 </div>
